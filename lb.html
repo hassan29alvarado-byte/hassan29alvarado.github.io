@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lucky's Beats - Inicio</title>
+  <style>
+	  .section-content-wrapper {
+    background: #fff; /* El color blanco */
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08); /* La sombra sutil */
+    padding: 40px 30px; /* Espacio interno de la caja */
+    /* Estas dos líneas ayudan a centrar la caja si la sección tiene ancho completo */
+    margin: 0 auto; 
+    max-width: var(--maxw);
+}
+	  	  
+    /* --- ESTILOS GENERALES --- */
+    :root{
+      --accent:#1f1f1f;
+      --accent-2:#e6b800; /* Color dorado/amarillo urbano */
+      --btn-green: #38c172; /* Nuevo color verde para el botón de cotización */
+      --bg:#fafafa;
+      --maxw:1200px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* FONDO DE PÁGINA COMPLETO */
+    body{
+        margin: 0;
+        background: var(--bg);
+        color: #111;
+        line-height: 1.5;
+        /* Revisa la ruta de tu fondo general: */
+        background-image: url(imgs/fondo.png); 
+        background-attachment: scroll;
+        background-size: cover;
+        background-clip: border-box;
+    }
+
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px;}
+    
+    /* --- HEADER: STICKY, TRANSPARENTE CON DEGRADADO --- */
+    header {
+        background: linear-gradient(to top, rgba(0,0,0,0.2), rgba(0,0,0,0.8)); 
+        padding: 0px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .header-layout {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .nav-group {
+        display: flex;
+        gap: 30px;
+    }
+
+    .nav-group a {
+        text-decoration: none;
+        color: #fff;
+        font-weight: 800;
+        font-size: 16px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: color 0.3s;
+    }
+
+    .nav-group a:hover {
+        color: var(--accent-2);
+    }
+
+    .logo-center {
+        margin: 0 40px;
+        display: flex;
+        align-items: center;
+    }
+
+    .logo-center img {
+        height: 50px;
+        display: block;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+        background-image: url('images/portada-principal.jpg'); 
+        background-size: cover;
+        background-position: center;
+        height: 600px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        padding: 0; 
+        border-top: none;
+    }
+    
+    .hero::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.5); 
+        z-index: 1;
+    }
+    
+    .hero .texto {
+        position: relative;
+        z-index: 2;
+        color: white; 
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .hero-logo-png {
+        max-width: 450px;
+        width: 90%;
+        height: auto;
+        margin-bottom: 20px;
+    }
+    
+    .hero h1 { display: none; }
+
+    /* --- SECCIONES GENERALES Y COMPONENTES --- */
+    /* IMPORTANTE: Las secciones solo tienen padding y un borde superior, pero NO color de fondo, para que el fondo del body se vea a los lados. */
+    section{padding:50px 0;border-top:1px solid rgba(0,0,0,.03)} 
+    h2.section-title{font-size:28px;margin:0 0 30px; text-align: center; text-transform: uppercase; letter-spacing: 1px;}
+    
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+    
+    .btn{display:inline-block;padding:14px 24px;border-radius:6px;background:var(--accent-2);color:#111;text-decoration:none;font-weight:700; transition: 0.3s;}
+    .btn:hover{background: #d4a000;}
+
+    /* ESTILO ESPECÍFICO DEL BOTÓN VERDE (COTIZACIÓN Y COMPRA DE GORRA) */
+    .btn-green{
+        background: var(--btn-green);
+        color: #fff;
+        font-weight: bold;
+        text-transform: uppercase;
+        padding: 14px 24px;
+        border-radius: 6px;
+        text-decoration: none;
+        box-shadow: 0 4px 10px rgba(56, 193, 114, 0.4);
+        transition: background 0.3s;
+        white-space: nowrap;
+    }
+    .btn-green:hover{
+        background: #2cb563;
+    }
+
+    /* Cajas de Llamada a la Acción (Servicios) */
+    .services-grid {display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;}
+    .cta-box{background:#fff;padding:30px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.04);} /* Cajas Blancas de Servicio */
+    .cta-box h3 {text-transform: uppercase; margin-top: 15px;}
+    .cta-box img {width: 100%; height: 200px; object-fit: cover; border-radius: 6px;}
+    .center-content {text-align: center;} 
+
+    /* --- SECCIÓN SOMOS (CON CARD NEGRO Y FOTO SALIENTE) --- */
+    .somos-card {
+        background: #000;
+        color: #fff;
+        padding: 0; 
+        border-radius: 8px;
+        position: relative;
+        max-width: 900px;
+        margin: 0 auto;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .somos-photo-wrap {
+        position: relative;
+    }
+
+    .somos-photo-wrap img {
+        width: 100%; 
+        height: auto;
+        display: block;
+        border-radius: 8px;
+        position: absolute;
+        top: -100px; 
+        left: 0; 
+        right: 0; 
+        transform: none; 
+        z-index: 10;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+    
+    .somos-content {
+        padding: 30px;
+        padding-top: 250px; 
+    }
+
+    .somos-content p {
+        margin-bottom: 25px;
+        font-size: 16px;
+    }
+    
+    .somos-footer {
+        text-align: right;
+        padding: 0 30px 30px;
+    }
+
+    /* --- ESTILOS PARA LA SECCIÓN GORRAS --- */
+    .gorras-card {
+        background: #fff;
+        border: 3px solid var(--btn-green); 
+        border-radius: 12px;
+        overflow: hidden; 
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        position: relative;
+        padding: 20px;
+        padding-top: 100px;
+        max-width: 900px; 
+        margin: 0 auto;
+    }
+
+    .gorras-header {
+        background: var(--btn-green);
+        color: #fff;
+        text-align: center;
+        padding: 15px 20px;
+        font-size: 24px;
+        font-weight: 800;
+        text-transform: uppercase;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        border-top-left-radius: 9px;
+        border-top-right-radius: 9px;
+        letter-spacing: 1px;
+    }
+
+    .gorras-content-layout {
+        display: flex; 
+        align-items: center;
+        gap: 30px;
+    }
+
+    .gorras-img-wrap {
+        flex-shrink: 0;
+        width: 40%;
+        margin-left: -40px; 
+    }
+
+    .gorras-img-wrap img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        transform: rotate(-10deg); 
+    }
+
+    .gorras-text {
+        width: 60%;
+    }
+
+
+    /* Testimonials (Opiniones) */
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .test{background:#fff;padding:20px;border-radius:8px;box-shadow:0 6px 14px rgba(0,0,0,.04)} /* Cajas Blancas de Opiniones */
+    .test .meta{font-weight: bold; color: var(--accent-2); margin-bottom: 10px;}
+
+    footer{background: #111; padding:40px 0;color:#888;font-size:14px;text-align:center; margin-top: 40px;}
+    footer h3 {color: #fff; margin-bottom: 10px;}
+
+    /* ===== GALERÍA SLIDER ===== */
+    .galeria-slider {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      padding: 10px 0;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .galeria-slider::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .galeria-slider::-webkit-scrollbar-thumb {
+      background: #38c172;
+      border-radius: 10px;
+    }
+
+    .galeria-track {
+      display: flex;
+      gap: 20px;
+      padding: 10px 5px;
+    }
+
+    .galeria-track img {
+      height: 250px;
+      border-radius: 12px;
+      scroll-snap-align: start;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    @media (max-width: 900px) {
+      .galeria-track img {
+        height: 160px;
+      }
+    }
+
+    /* Responsive (Celulares) */
+    @media (max-width:900px){
+      .header-layout { flex-direction: column; gap: 15px; }
+      .logo-center { order: -1; margin: 0; }
+      .nav-group { gap: 15px; font-size: 14px; }
+      
+      .hero{height: 450px;}
+      .hero .texto { padding: 0 20px; }
+      .hero-logo-png { max-width: 300px; }
+      
+      .two-col{grid-template-columns:1fr}
+      .testimonials{grid-template-columns:1fr}
+
+      /* Responsive Somos Card */
+      .somos-photo-wrap img {
+          max-width: 90%;
+          top: -70px;
+          left: 50%;
+          transform: translateX(-50%); 
+      }
+      .somos-content {
+          padding-top: 150px; 
+          padding: 20px;
+      }
+      .somos-footer {
+          padding: 0 20px 20px;
+      }
+
+      /* Ajustes responsivos para la sección de gorras */
+      .gorras-content-layout {
+        flex-direction: column; 
+        text-align: center;
+      }
+
+      .gorras-img-wrap, .gorras-text {
+          width: 100%;
+          margin-left: 0;
+      }
+
+      .gorras-img-wrap {
+          order: -1; 
+          margin-bottom: 20px;
+      }
+    }
+	  /* ================================ */
+    /* MOBILE OPTIMIZADO Lucky’s Beats  */
+    /* ================================ */
+
+@media (max-width: 900px) {
+
+  /* ---------- HEADER + MENÚ RESPONSIVE ---------- */
+  header {
+	  
+    padding: 10px 0;
+  }
+
+  .header-layout {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Oculta los navs en móvil */
+  .nav-group {
+    display: none;
+  }
+
+  /* Botón hamburguesa */
+  .menu-btn {
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    display: block;
+    margin-right: 10px;
+  }
+
+  /* Menú móvil */
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    background: rgba(0,0,0,0.9);
+    padding: 20px 0;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 999;
+  }
+
+  .mobile-menu a {
+    padding: 12px 0;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    text-transform: uppercase;
+    display: block;
+  }
+
+  /* ---------- HERO MOBILE ---------- */
+  .hero {
+    height: auto;
+    padding: 80px 20px;
+    text-align: center;
+    background-position: center;
+  }
+
+  .hero-logo-png {
+    max-width: 260px;
+  }
+
+  .hero .texto p {
+    font-size: 15px;
+    line-height: 1.4;
+    padding: 0 10px;
+  }
+
+  /* ---------- SOMOS MOBILE ---------- */
+  .somos-photo-wrap img {
+    position: relative;
+    top: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .somos-content {
+    padding-top: 20px !important;
+  }
+
+  /* ---------- GORRAS MOBILE ---------- */
+  .gorras-content-layout {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .gorras-img-wrap {
+    width: 90% !important;
+    margin: 0 auto !important;
+  }
+
+  .gorras-img-wrap img {
+    transform: none;
+    width: 100%;
+  }
+
+  .gorras-header {
+    font-size: 18px;
+    padding: 10px;
+  }
+
+  /* ---------- GRID GENERAL ---------- */
+  .two-col {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* ---------- OPINIONES (TESTIMONIOS) ---------- */
+  .testimonials {
+    grid-template-columns: 1fr;
+  }
+
+  /* ---------- TIPOGRAFÍA ---------- */
+  h2.section-title {
+    font-size: 22px;
+  }
+
+  h3 {
+    font-size: 20px !important;
+  }
+
+  .btn-green, .btn {
+    width: 100%;
+    text-align: center;
+    padding: 16px;
+    font-size: 16px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    padding: 30px 10px;
+  }
+}
+/* MENÚ MÓVIL (siempre oculto en PC) */
+.mobile-menu {
+    display: none;              /* ← Esto evita que aparezca en PC */
+    flex-direction: column;
+    background: rgba(0,0,0,0.95);
+    padding: 20px 0;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 999;
+}
+
+.mobile-menu a {
+    padding: 15px 0;
+    display: block;
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+	  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#inicio">INICIO</a>
+  <a href="beats.html">BEATS</a>
+  <a href="#gorras">GORRAS</a>
+  <a href="#cotiza">COTIZACIONES</a>
+  <a href="#eventos">EVENTOS</a>
+  <a href="#galeria">GALERÍA</a>
+</div>
+
+    <div class="container header-layout">
+      
+      <nav class="nav-group">
+        <a href="#inicio">INICIO</a>
+        <a href="beats.html">BEATS</a>
+        <a href="#gorras">GORRAS</a>
+      </nav>
+
+      <div class="logo-center">
+        <img src="imgs/logo-central.webp" alt="Lucky's Beats Logo">
+      </div>
+
+      <nav class="nav-group">
+        <a href="#cotiza">COTIZACIÓNES</a>
+        <a href="#eventos">EVENTOS</a>
+        <a href="#galeria">GALERÍA</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="hero" id="inicio">
+      <div class="texto">
+        <img src="imgs/logo3.png" alt="Lucky's Beats Logo Principal" class="hero-logo-png">
+        
+        <p>
+          Bienvenido a Lucky's Beats. Encuentra los mejores ritmos, producción musical y nuestra línea exclusiva gorras.
+        </p>
+        <a class="btn-green" href="#gorras">VER NUEVA COLECCIÓN</a>
+      </div>
+    </section>
+
+    <section id="somos">
+        <div class="somos-card">
+            
+          <div class="somos-photo-wrap">
+            <img src="imgs/somos.png" alt="Somos Lucky's Beats" style="border-radius: 8px;">
+            </div>
+
+            <div class="somos-content">
+                
+                <p><br>
+                </p>
+                <p> Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autern vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. </p>
+<p>
+        Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo.
+      </p>
+          </div>
+            
+            <div class="somos-footer">
+                <a class="btn-green" href="#contacto">COTIZA AHORA TU PRÓXIMO LANZAMIENTO</a>
+            </div>
+        </div>
+    </section>
+
+<section id="gorras">
+        
+        <div class="gorras-card">
+            
+            <div class="gorras-header">
+                ADQUIERE NUESTRO NUEVO MODELO DE GORRA
+            </div>
+
+            <div class="gorras-content-layout">
+                <div class="gorras-img-wrap">
+                    <img src="imgs/Recurso 6@150x-8.png" alt="Nueva Gorra Modelo 1024">
+                </div>
+                
+                <div class="gorras-text">
+                    <h3 style="font-size: 32px; margin-top: 0; text-transform: uppercase; color: #111;">MODELO BLESSED</h3>
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisi ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.
+                    </p>
+                    <p>&nbsp;
+                     </p>
+                    <a class="btn-green" href="#">COMPRA AHORAI</a>
+              </div>
+            </div>
+            
+        </div>
+        
+    </section>
+
+    <section id="beats">
+        <h2 class="section-title">&nbsp;</h2>
+        <div class="services-grid">
+            
+            <div class="cta-box center-content">
+                <img src="imgs/Recurso 8@150x-8.png" alt="Beats">
+                <h3>BEATS</h3>
+                <p>Lorem ipsum dolor sit amet. consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore.</p>
+                <a class="btn-green" href="beats.html">VER CATÁLOGO</a>
+            </div>
+
+            <div class="cta-box center-content">
+                <img src="imgs/Recurso 9@150x-8.png" alt="Producción">
+                <h3>PRODUCCIÓN MUSICAL</h3>
+                <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.</p>
+                <a class="btn-green" href="#contacto">COTIZA CON NOSOTROS</a>
+            </div>
+
+            <div class="cta-box center-content">
+                <img src="imgs/Recurso 7@150x-8.png" alt="Gorras">
+              <h3>GORRAS</h3>
+                <p>Estilo urbano exclusivo. La constancia es la clave del exito</p>
+                <p>.</p>
+<a class="btn-green" href="#gorras">VER TIENDA</a>
+            </div>
+
+        </div>
+    </section>
+
+<!-- GALERÍA: Slider horizontal -->
+<section id="galeria" style="padding:60px 0;">
+  <h2 class="section-title">GALERÍA</h2>
+
+  <div class="galeria-slider">
+    <div class="galeria-track">
+
+      <img src="imgs/whatsapp-image-2025-09-16-at-101715-pm-3_vZr2kmmG.png" alt="Foto 1">
+      <img src="imgs/WhatsApp Image 2025-09-16 at 10.17.12 PM (1).jpg" alt="Foto 2">
+      <img src="imgs/WhatsApp Image 2025-09-16 at 10.17.18 PM (3).jpg" alt="Foto 3">
+      <img src="imgs/Recurso 8@150x-8.png" alt="Foto 4">
+      <img src="imgs/WhatsApp Image 2025-09-16 at 10.17.11 PM.jpg" alt="Foto 5">
+
+    </div>
+  </div>
+</section>
+
+    <section id="opiniones">
+		<div class="section-content-wrapper">
+<h2 class="section-title">OPINIONES DE CLIENTES</h2>
+      <div class="testimonials">
+        <div class="test">
+          <div class="meta">Cliente Verificado</div>
+          <p>"Excelente calidad en los beats, suenan muy profesionales."</p>
+        </div>
+        <div class="test">
+          <div class="meta">Artista Urbano</div>
+          <p>"La gorra tiene un fit increíble, definitivamente compraré otra."</p>
+        </div>
+        <div class="test">
+          <div class="meta">Productor</div>
+          <p>"Atención rápida para la cotización de mi evento."</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer id="contacto">
+    <div class="container">
+      <h3>CONTACTANOS</h3>
+      <p>Lucky's Beats - Torreón, México</p>
+      <div style="margin-top: 20px;">
+         <span style="font-weight: bold; font-size: 20px; margin: 0 10px;">f</span>
+         <span style="font-weight: bold; font-size: 20px; margin: 0 10px;">D</span>
+      </div>
+      <p style="margin-top: 30px; font-size: 12px;">© 2024 LB — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+<script>
+function toggleMenu(){
+  const menu = document.getElementById('mobileMenu');
+  menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+}
+</script>
+
+</body>
+</html>

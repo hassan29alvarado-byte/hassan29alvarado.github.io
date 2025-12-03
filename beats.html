@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de Beats - Lucky's Beats</title>
+
+<style>
+body {
+  background: #111;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #fff;
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+  background: #000;
+  border-bottom: 2px solid #38c172;
+}
+
+h1 {
+  font-size: 28px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.catalogo-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.beat-card {
+  background: #1a1a1a;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border-left: 5px solid #38c172;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.preview-btn {
+  background: #38c172;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.beat-info {
+  flex: 1;
+}
+
+.beat-buttons {
+  margin-top: 10px;
+}
+
+.btn {
+  padding: 10px 16px;
+  background: #38c172;
+  color: #fff;
+  border-radius: 5px;
+  text-decoration: none;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: #2aad62;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .beat-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .preview-btn {
+    margin-bottom: 10px;
+  }
+
+  .beat-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <h1>CATÁLOGO DE BEATS</h1>
+</header>
+
+<div class="catalogo-container">
+
+  <!-- BEAT 1 -->
+  <div class="beat-card">
+    <button class="preview-btn" onclick="preview('moneda')">▶</button>
+
+    <div class="beat-info">
+      <h3>Victor Mendivil x Ganggy x House Bélico Type Beat – "Moneda"</h3>
+      <p>Nuevo lanzamiento • 2:48</p>
+
+      <div class="beat-buttons">
+        <a class="btn" href="#" target="_blank">Comprar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEAT 2 -->
+  <div class="beat-card">
+    <button class="preview-btn" onclick="preview('alo')">▶</button>
+
+    <div class="beat-info">
+      <h3>NATANAEL CANO x EL BOGUETO Reggaeton Bélico Type Beat – "ALO"</h3>
+      <p>380 vistas • 2:39</p>
+
+      <div class="beat-buttons">
+        <a class="btn" href="#" target="_blank">Comprar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEAT 3 -->
+  <div class="beat-card">
+    <button class="preview-btn" onclick="preview('rollsroyce')">▶</button>
+
+    <div class="beat-info">
+      <h3>Victor Mendivil x Ganggy x House Bélico Type Beat – "Rolls Royce"</h3>
+      <p>890 vistas • 2:01</p>
+
+      <div class="beat-buttons">
+        <a class="btn" href="#" target="_blank">Comprar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEAT 4 -->
+  <div class="beat-card">
+    <button class="preview-btn" onclick="preview('buffo')">▶</button>
+
+    <div class="beat-info">
+      <h3>Victor Mendivil x Ganggy x House Bélico Type Beat – "Buffo"</h3>
+      <p>481 vistas • 2:06</p>
+
+      <div class="beat-buttons">
+        <a class="btn" href="#" target="_blank">Comprar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEAT 5 -->
+  <div class="beat-card">
+    <button class="preview-btn" onclick="preview('berettas')">▶</button>
+
+    <div class="beat-info">
+      <h3>Omar Camacho x Angel Almaguer x Rage Trap Type Beat – "Berettas"</h3>
+      <p>263 vistas • 2:01</p>
+
+      <div class="beat-buttons">
+        <a class="btn" href="#" target="_blank">Comprar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEAT 6 -->
+  <div class="beat-card">
+    <button class="preview-btn" onclick="preview('stranger')">▶</button>
+
+    <div class="beat-info">
+      <h3>Victor Mendivil x Ganggy x House Bélico Type Beat – "Stranger Things"</h3>
+      <p>711 vistas • 2:47</p>
+
+      <div class="beat-buttons">
+        <a class="btn" href="#" target="_blank">Comprar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEAT 7 -->
+  <div class="beat-card">
+    <button class="preview-btn" onclick="preview('klk2')">▶</button>
+
+    <div class="beat-info">
+      <h3>Dembow Bélico Victor Mendivil x Ganggy x Kevin AMF Type Beat – "KLK 2"</h3>
+      <p>468 vistas • 2:36</p>
+
+      <div class="beat-buttons">
+        <a class="btn" href="#" target="_blank">Comprar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEAT 8 -->
+  <div class="beat-card">
+    <button class="preview-btn" onclick="preview('enfocado')">▶</button>
+
+    <div class="beat-info">
+      <h3>Victor Mendivil x Ganggy x House Bélico Type Beat – "Enfocado"</h3>
+      <p>3.8K vistas • 2:01</p>
+
+      <div class="beat-buttons">
+        <a class="btn" href="#" target="_blank">Comprar</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<audio id="player"></audio>
+
+<script>
+function preview(name) {
+  const player = document.getElementById("player");
+  player.src = "imgs/previews/" + name + ".mp3";
+  player.play();
+}
+</script>
+
+</body>
+</html>
